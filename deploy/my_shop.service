@@ -1,0 +1,16 @@
+[Unit]
+Description=My Shop Telegram demo bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/my_shop
+EnvironmentFile=/etc/my_shop.env
+ExecStart=/opt/my_shop/.venv/bin/python /opt/my_shop/main.py
+Restart=always
+RestartSec=5
+User=my_shop
+
+[Install]
+WantedBy=multi-user.target
