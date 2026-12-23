@@ -287,6 +287,21 @@ def get_user_orders(user_id: int):
                  "items": [(i.product_name, i.unit_price, i.quantity) for i in o.items]} for o in orders]
 
 
+def cancel_user_order(order_id: int, user_id: int) -> bool:
+    with SessionLocal() as session:
+        order = session.query(Order).filter_by(
+            id=order_id,
+            user_id=user_id,
+            status="demo_received"
+        ).first()
+
+        if not order:
+            return False
+
+        order.status = "cancelled"
+        session.commit()
+        return True
+
 def get_recent_orders(limit: int = 20):
     with SessionLocal() as session:
         orders = session.query(Order).order_by(Order.id.desc()).limit(limit).all()
@@ -303,3 +318,6 @@ def update_order_status(order_id: int, status: str) -> bool:
         order.status = status
         session.commit()
         return True
+
+
+
